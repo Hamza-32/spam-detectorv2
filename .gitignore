@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.streamlit/
+.pytest_cache/
+output/
+results_updated/logs/
+*.log

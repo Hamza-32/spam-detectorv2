@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMS Spam Detection Dashboard Mockup</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #17202a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --blue: #1f5eff;
+      --green: #0f8f63;
+      --red: #c73535;
+      --amber: #a76b00;
+      --purple: #725ac1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .status {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pill.good { color: var(--green); border-color: #bfe7d8; }
+    .pill.warn { color: var(--amber); border-color: #efd8a6; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.95fr) minmax(420px, 1.4fr);
+      gap: 18px;
+      margin-top: 18px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    textarea {
+      width: 100%;
+      min-height: 155px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      font: inherit;
+      color: var(--text);
+      background: #fcfcfd;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    select, button {
+      width: 100%;
+      min-height: 40px;
+      border-radius: 6px;
+      font: inherit;
+    }
+    select {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 0 10px;
+    }
+    button {
+      border: 0;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      cursor: default;
+    }
+    .prediction {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px;
+      background: #fbfcff;
+    }
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .metric strong {
+      display: block;
+      font-size: 20px;
+    }
+    .spam { color: var(--red); }
+    .ham { color: var(--green); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      background: #fafbfc;
+    }
+    .tag {
+      display: inline-block;
+      min-width: 72px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+    }
+    .nb { background: var(--green); }
+    .svm { background: var(--blue); }
+    .cnn { background: var(--purple); }
+    .gpt { background: var(--amber); }
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .chart {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .bars {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 92px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .track {
+      height: 10px;
+      border-radius: 999px;
+      background: #edf0f5;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+    .notes {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    @media (max-width: 860px) {
+      header { align-items: flex-start; flex-direction: column; }
+      .status { justify-content: flex-start; }
+      .grid, .charts { grid-template-columns: 1fr; }
+      .controls, .prediction { grid-template-columns: 1fr; }
+      th, td { font-size: 12px; padding: 8px 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <h1>SMS Spam Detection Dashboard</h1>
+        <p class="subtitle">Notebook results plus live spam or ham prediction for custom SMS input.</p>
+      </div>
+      <div class="status">
+        <span class="pill good">NB and SVM ready</span>
+        <span class="pill good">CNN-LSTM retrained</span>
+        <span class="pill warn">GPT requires API key</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Live Prediction</h2>
+        <label for="sms">SMS message</label>
+        <textarea id="sms">Congratulations! You have won a free prize. Call now to claim your reward.</textarea>
+        <div class="controls">
+          <select aria-label="Model">
+            <option>Best available model</option>
+            <option>Naive Bayes</option>
+            <option>SVM</option>
+            <option>CNN-LSTM</option>
+            <option>Zero-Shot GPT</option>
+          </select>
+          <button type="button">Predict</button>
+        </div>
+        <div class="prediction">
+          <div class="metric">
+            <span>Prediction</span>
+            <strong class="spam">Spam</strong>
+          </div>
+          <div class="metric">
+            <span>Confidence</span>
+            <strong>97.4%</strong>
+          </div>
+        </div>
+        <p class="notes">The real app will use saved trained models for local predictions. GPT will run only when the API key exists.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Model Results</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Accuracy</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag nb">NB</span> Naive Bayes</td>
+              <td>0.9874</td>
+              <td>0.9787</td>
+              <td>0.9262</td>
+              <td>0.9517</td>
+              <td>0.22 ms</td>
+            </tr>
+            <tr>
+              <td><span class="tag svm">SVM</span> LinearSVC</td>
+              <td>0.9830</td>
+              <td>0.9276</td>
+              <td>0.9463</td>
+              <td>0.9369</td>
+              <td>0.01 ms</td>
+            </tr>
+            <tr>
+              <td><span class="tag cnn">DL</span> CNN-LSTM</td>
+              <td>to rerun</td>
+              <td>to rerun</td>
+              <td>to rerun</td>
+              <td>target &gt; 0</td>
+              <td>tracked</td>
+            </tr>
+            <tr>
+              <td><span class="tag gpt">LLM</span> Zero-Shot GPT</td>
+              <td>to run</td>
+              <td>to run</td>
+              <td>to run</td>
+              <td>to run</td>
+              <td>tracked</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart">
+        <div>
+          <h2>F1-Score Ranking</h2>
+          <div class="bars">
+            <div class="bar"><span>Naive Bayes</span><div class="track"><div class="fill" style="width:95%"></div></div><span>0.9517</span></div>
+            <div class="bar"><span>SVM</span><div class="track"><div class="fill" style="width:94%"></div></div><span>0.9369</span></div>
+            <div class="bar"><span>CNN-LSTM</span><div class="track"><div class="fill" style="width:75%"></div></div><span>rerun</span></div>
+            <div class="bar"><span>GPT</span><div class="track"><div class="fill" style="width:68%"></div></div><span>run</span></div>
+          </div>
+        </div>
+        <p class="notes">Values update from output/results_summary.csv after the notebook/training script runs.</p>
+      </div>
+      <div class="chart">
+        <div>
+          <h2>Artifacts</h2>
+          <div class="bars">
+            <div class="bar"><span>Distribution</span><div class="track"><div class="fill" style="width:100%;background:var(--green)"></div></div><span>ready</span></div>
+            <div class="bar"><span>Training</span><div class="track"><div class="fill" style="width:100%;background:var(--purple)"></div></div><span>ready</span></div>
+            <div class="bar"><span>Confusion</span><div class="track"><div class="fill" style="width:100%;background:var(--blue)"></div></div><span>ready</span></div>
+            <div class="bar"><span>Dashboard</span><div class="track"><div class="fill" style="width:100%;background:var(--amber)"></div></div><span>ready</span></div>
+          </div>
+        </div>
+        <p class="notes">The Streamlit app will display generated charts and table results in the browser.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

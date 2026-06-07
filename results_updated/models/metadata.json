@@ -1,0 +1,9 @@
+{
+  "best_model": "SVM (LinearSVC)",
+  "cnn_lstm_artifact": "cnn_lstm_torch.pt",
+  "gemini_model": "gemini-2.5-flash-lite",
+  "models": {
+    "Naive Bayes": "naive_bayes.joblib",
+    "SVM (LinearSVC)": "svm_linearsvc.joblib"
+  }
+}
